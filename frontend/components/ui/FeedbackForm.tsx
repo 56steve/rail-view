@@ -4,13 +4,12 @@ import { Star } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { sendFeedback } from "@/lib/api";
 import { useRailView } from "@/lib/store";
-import { Card } from "./primitives";
 
 const MAX_MESSAGE = 2000;
 const MAX_CONTACT = 120;
 const RATINGS = [1, 2, 3, 4, 5] as const;
 
-export function FeedbackForm() {
+export function FeedbackForm({ onSent }: { onSent: () => void }) {
   const [message, setMessage] = useState("");
   const [rating, setRating] = useState<number | null>(null);
   const [contact, setContact] = useState("");
@@ -31,6 +30,7 @@ export function FeedbackForm() {
       setMessage("");
       setRating(null);
       setContact("");
+      onSent();
       useRailView.getState().pushToast({
         title: "Thanks for the feedback",
         body: "Your message was sent.",
@@ -48,8 +48,7 @@ export function FeedbackForm() {
   }
 
   return (
-    <Card className="px-5 py-4">
-      <form onSubmit={onSubmit} className="flex flex-col gap-3.5">
+    <form onSubmit={onSubmit} className="flex flex-col gap-3.5">
         <label className="flex flex-col gap-1.5">
           <span className="text-[13px] text-fg-muted">What&apos;s on your mind?</span>
           <textarea
@@ -58,6 +57,7 @@ export function FeedbackForm() {
             maxLength={MAX_MESSAGE}
             rows={4}
             required
+            autoFocus
             placeholder="A bug, an idea, something you love…"
             className="resize-none rounded-xl bg-ink-700 px-3.5 py-3 text-[14px] text-fg placeholder:text-fg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           />
@@ -108,7 +108,6 @@ export function FeedbackForm() {
         >
           {sending ? "Sending…" : "Send feedback"}
         </button>
-      </form>
-    </Card>
+    </form>
   );
 }

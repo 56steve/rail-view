@@ -24,7 +24,7 @@ export function ExploreScreen() {
 
   return (
     <>
-      <div ref={topRef} className="flex flex-col gap-3 px-4 pt-safe md:px-0 md:pt-0">
+      <div ref={topRef} className="flex flex-col gap-3 pl-4 pr-[3.75rem] pt-safe md:px-0 md:pt-0">
         <div className="flex items-center gap-2.5">
           <SearchBar />
           <LocateButton />
