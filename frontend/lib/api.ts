@@ -19,6 +19,23 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return (await response.json()) as T;
 }
 
+export interface FeedbackInput {
+  message: string;
+  rating: number | null;
+  contact: string | null;
+}
+
+export async function sendFeedback(feedback: FeedbackInput, signal?: AbortSignal): Promise<void> {
+  const path = "/api/feedback";
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(feedback),
+    signal,
+  });
+  if (!response.ok) throw new ApiError(response.status, path);
+}
+
 export function fetchNetwork(signal?: AbortSignal): Promise<NetworkOut> {
   return getJson<NetworkOut>("/api/network", signal);
 }
