@@ -15,6 +15,7 @@ import { SavedScreen } from "./screens/SavedScreen";
 import { TrainDetailsScreen } from "./screens/TrainDetailsScreen";
 import { TrainsScreen } from "./screens/TrainsScreen";
 import { Scene } from "./three/Scene";
+import { FeedbackLauncher } from "./ui/FeedbackLauncher";
 import { LogoMark } from "./ui/Logo";
 import { NextStationPin } from "./ui/NextStationPin";
 import { StationLabels } from "./ui/StationLabels";
@@ -53,6 +54,7 @@ export function RailViewApp() {
         </div>
       </div>
 
+      {TAB_SCREENS.has(screen.name) && <FeedbackLauncher />}
       {!networkLoaded && <LoadingVeil failed={failed} />}
       <Toasts />
     </div>
