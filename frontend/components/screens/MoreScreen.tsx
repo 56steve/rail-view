@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CityManifest } from "@/lib/city";
 import { useRailView, type Appearance } from "@/lib/store";
+import { FeedbackForm } from "../ui/FeedbackForm";
 import { Logo } from "../ui/Logo";
 import { PanelScreen } from "../ui/PanelScreen";
 import { Card, SectionTitle } from "../ui/primitives";
@@ -39,6 +40,11 @@ export function MoreScreen() {
           <Toggle label="3D buildings" checked={showBuildings} onChange={(v) => useRailView.getState().setShowBuildings(v)} />
           <Toggle label="Station names" checked={showLabels} onChange={(v) => useRailView.getState().setShowLabels(v)} />
         </Card>
+      </section>
+
+      <section className="mt-6 flex flex-col gap-2.5">
+        <SectionTitle>Feedback</SectionTitle>
+        <FeedbackForm />
       </section>
 
       <section className="mt-6 flex flex-col gap-2.5">
