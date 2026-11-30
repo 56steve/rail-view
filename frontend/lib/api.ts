@@ -25,9 +25,10 @@ export interface FeedbackInput {
   contact: string | null;
 }
 
+/** Posts to this app's own server route, which emails the feedback; it never touches the RailView API. */
 export async function sendFeedback(feedback: FeedbackInput, signal?: AbortSignal): Promise<void> {
   const path = "/api/feedback";
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(feedback),
